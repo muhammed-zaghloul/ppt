@@ -132,10 +132,15 @@
     document.getElementById('inquiry').addEventListener('submit', function (e) {
       e.preventDefault();
       var f = e.target.elements;
-      var labels = lang === 'ar'
-        ? ['مرحباً PPT GROUP، أرغب في دراسة مشروع:', 'نوع المنتج', 'نوع العبوة', 'الطاقة المطلوبة']
-        : ['Hello PPT GROUP, I would like to discuss a project:', 'Product type', 'Package type', 'Required capacity'];
-      var msg = [labels[0], labels[1] + ': ' + f.product.value, labels[2] + ': ' + f.pack.value, labels[3] + ': ' + f.capacity.value].join('\n');
+      var ar = lang === 'ar';
+      var fields = [['name', 'الاسم', 'Name'], ['company', 'الشركة', 'Company'], ['phone', 'الهاتف', 'Phone'], ['product', 'المنتج', 'Product'],
+        ['pack', 'العبوة', 'Container'], ['capacity', 'الطاقة الإنتاجية', 'Capacity'], ['message', 'الرسالة', 'Message']];
+      var msg = [ar ? 'مرحباً PPT GROUP، أرغب في دراسة مشروع:' : 'Hello PPT GROUP, I would like to discuss a project:'];
+      fields.forEach(function (d) {
+        var v = f.namedItem(d[0]).value.trim();
+        if (v) msg.push(d[ar ? 1 : 2] + ': ' + v);
+      });
+      msg = msg.join('\n');
       window.open('https://wa.me/201050896750?text=' + encodeURIComponent(msg), '_blank', 'noopener');
     });
   }
