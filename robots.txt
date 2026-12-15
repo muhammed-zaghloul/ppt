@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://muhammed-zaghloul.github.io/ppt/sitemap.xml

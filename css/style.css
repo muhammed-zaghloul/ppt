@@ -350,3 +350,37 @@ html[dir=ltr] .slogan{background:linear-gradient(90deg,var(--teal-d),var(--navy)
 .jump a{display:block;border:1px solid var(--line);padding:6px 16px;font-size:14px;color:var(--ink)}
 .jump a:hover{border-color:var(--purple);color:var(--purple)}
 .group{font-size:clamp(22px,2.6vw,30px);color:var(--ink);border-bottom:3px solid var(--purple);padding-bottom:10px;scroll-margin-top:150px}
+
+/* catalogue tools */
+.tools-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.tools-bar input{flex:1 1 260px;min-width:0;border:1px solid var(--line);padding:10px 14px}
+.tools-bar .types{display:flex;flex-wrap:wrap;gap:8px}
+.tools-bar button{border:1px solid var(--line);background:#fff;padding:8px 16px;cursor:pointer;font-size:14px;color:var(--ink)}
+.tools-bar button[aria-pressed=true]{background:var(--purple);border-color:var(--purple);color:#fff}
+.tools-bar .count{flex-basis:100%;font-size:14px;color:var(--grey)}
+.compare{border:1px solid var(--line);padding:0 14px;min-width:0}
+.compare summary,.clip summary{cursor:pointer;padding-block:12px;font-weight:700;color:var(--purple);font-size:15px}
+.compare .scroll{overflow-x:auto;margin-bottom:14px}
+.compare table{width:100%;border-collapse:collapse;font-size:14px}
+.compare th,.compare td{text-align:start;vertical-align:top;padding:9px 10px;border-top:1px solid var(--line);min-width:110px}
+.compare thead th{background:var(--soft);color:var(--ink)}
+.compare a{color:var(--teal-d);font-weight:600}
+.clip{margin-bottom:22px;border-bottom:1px solid var(--line)}
+.clip video{display:block;width:100%;max-height:480px;background:var(--soft);margin-bottom:14px}
+.products>[hidden]{display:none}
+
+/* photo tiles and the third hero slide */
+.s3 .slide-photo{background-image:url(../img/canva/hero.jpg);background-position:left bottom}
+html[dir=ltr] .s3 .slide-photo{background-image:url(../img/canva/hero-ltr.jpg);background-position:right bottom}
+.s3 .slide-photo::after{opacity:.12}
+.tile-art.scene{display:block}
+.tile-art.scene::before{display:none}
+.tile-art img{position:absolute;inset:0;width:100%;height:100%;transition:transform .4s}
+.tile-art.scene img{object-fit:cover}
+.tile:hover .tile-art img,.path:hover .tile-art img{transform:scale(1.04)}
+.s3 .slide-shade{background:linear-gradient(to left,#17223b 24%,rgba(23,34,59,.72) 46%,rgba(23,34,59,.08) 85%),linear-gradient(to top,rgba(23,34,59,.6),transparent 35%),linear-gradient(to bottom,#17223b 2%,transparent 30%)}
+html[dir=ltr] .s3 .slide-shade{background:linear-gradient(to right,#17223b 24%,rgba(23,34,59,.72) 46%,rgba(23,34,59,.08) 85%),linear-gradient(to top,rgba(23,34,59,.6),transparent 35%),linear-gradient(to bottom,#17223b 2%,transparent 30%)}
+.s3 .slide-photo{-webkit-mask-image:linear-gradient(to right,#000 68%,transparent);mask-image:linear-gradient(to right,#000 68%,transparent)}
+html[dir=ltr] .s3 .slide-photo{-webkit-mask-image:linear-gradient(to left,#000 68%,transparent);mask-image:linear-gradient(to left,#000 68%,transparent)}
+.step-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.step-top .num{position:relative;z-index:1}
